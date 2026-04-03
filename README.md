@@ -64,8 +64,4 @@ This repository is prepared for GitHub release automation with release-please. W
 
 ## Update model
 
-Installed users receive updates from the Visual Studio Marketplace after a new extension version is published. GitHub is the source of truth for version control and release automation, but Marketplace publishing is what powers automatic update delivery inside VS Code.
-
-## Publish requirements
-
-To publish to the Marketplace, replace the placeholder `publisher` field in `package.json` with your actual Visual Studio Marketplace publisher id and configure the required secret token in GitHub Actions.
+Installed users receive updates from the Visual Studio Marketplace after each published extension version. GitHub is used for source control and release automation, and the Marketplace distribution channel delivers updates inside VS Code.

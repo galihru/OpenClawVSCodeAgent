@@ -2,8 +2,9 @@
   "name": "openclaw-vscode-agent",
   "displayName": "OpenClaw VS Code Agent",
   "description": "A local VS Code coding agent powered by the OpenClaw CLI.",
-  "version": "0.1.0",
-  "publisher": "local",
+  "version": "0.1.3",
+  "publisher": "GalihRidhoUtomo",
+  "icon": "images/icon.png",
   "engines": {
     "vscode": "^1.90.0"
   },
@@ -12,12 +13,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/kskiunnes/OpenClawVSCodeAgent.git"
+    "url": "https://github.com/galihru/OpenClawVSCodeAgent.git"
   },
   "bugs": {
-    "url": "https://github.com/kskiunnes/OpenClawVSCodeAgent/issues"
+    "url": "https://github.com/galihru/OpenClawVSCodeAgent/issues"
   },
-  "homepage": "https://github.com/kskiunnes/OpenClawVSCodeAgent#readme",
+  "homepage": "https://github.com/galihru/OpenClawVSCodeAgent#readme",
   "activationEvents": [
     "onCommand:openclawAgent.openChat",
     "onCommand:openclawAgent.sendPrompt",
