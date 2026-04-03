@@ -1,0 +1,103 @@
+{
+  "name": "openclaw-vscode-agent",
+  "displayName": "OpenClaw VS Code Agent",
+  "description": "A local VS Code coding agent powered by the OpenClaw CLI.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["AI", "Other"],
+  "keywords": ["openclaw", "agent", "coding", "chat", "vscode", "workspace"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kskiunnes/OpenClawVSCodeAgent.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kskiunnes/OpenClawVSCodeAgent/issues"
+  },
+  "homepage": "https://github.com/kskiunnes/OpenClawVSCodeAgent#readme",
+  "activationEvents": [
+    "onCommand:openclawAgent.openChat",
+    "onCommand:openclawAgent.sendPrompt",
+    "onCommand:openclawAgent.createFile",
+    "onCommand:openclawAgent.createFolder",
+    "onCommand:openclawAgent.runTerminal"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "openclawAgent.openChat",
+        "title": "OpenClaw: Open Chat"
+      },
+      {
+        "command": "openclawAgent.sendPrompt",
+        "title": "OpenClaw: Send Prompt"
+      },
+      {
+        "command": "openclawAgent.createFile",
+        "title": "OpenClaw: Create File"
+      },
+      {
+        "command": "openclawAgent.createFolder",
+        "title": "OpenClaw: Create Folder"
+      },
+      {
+        "command": "openclawAgent.runTerminal",
+        "title": "OpenClaw: Run Terminal Command"
+      }
+    ],
+    "configuration": {
+      "title": "OpenClaw VS Code Agent",
+      "properties": {
+        "openclawAgent.cliPath": {
+          "type": "string",
+          "default": "openclaw",
+          "description": "Path to the OpenClaw CLI executable."
+        },
+        "openclawAgent.workspaceRoot": {
+          "type": "string",
+          "default": "",
+          "description": "Optional workspace root to send to the agent. Leave empty to use the current workspace folder."
+        },
+        "openclawAgent.sessionId": {
+          "type": "string",
+          "default": "",
+          "description": "Optional explicit OpenClaw session id."
+        },
+        "openclawAgent.thinking": {
+          "type": "string",
+          "default": "low",
+          "enum": [
+            "off",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "description": "Default thinking level for agent turns."
+        },
+        "openclawAgent.autoDirectActions": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically execute simple workspace actions inferred from natural-language prompts."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "watch": "tsc -w -p .",
+    "package": "npm run build && npx vsce package --allow-missing-repository",
+    "publish:vsce": "npm run build && npx vsce publish --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.7.1",
+    "typescript": "^5.8.3"
+  }
+}
